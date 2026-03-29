@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders Are Down — Generate Your Graphic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amazon: #FF9900;
+    --red: #c0392b;
+    --red-dark: #1a0d0d;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #2a2a2a;
+    --text: #f0ebe0;
+    --muted: #888;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --display: 'Bebas Neue', 'Arial Black', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--amazon);
+  }
+  .logo span { color: var(--text); }
+  .tagline {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-weight: 300;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--amazon), transparent);
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amazon);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(52px, 10vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--amazon); font-style: normal; }
+  .hero h1 .down { color: var(--red); }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding: 56px 0;
+  }
+  @media (max-width: 800px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* ── FORM PANEL ── */
+  .panel-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amazon);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .form-section {
+    margin-bottom: 32px;
+  }
+  .form-section-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .input-single { margin-bottom: 12px; }
+
+  label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--amazon);
+  }
+  input[type="number"] { font-size: 18px; font-weight: 400; }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.6; font-size: 12px; }
+
+  .color-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .color-swatch {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .color-swatch:hover { transform: scale(1.15); }
+  .color-swatch.active { border-color: white; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    border: none;
+    border-radius: 4px;
+    padding: 14px 24px;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--amazon);
+    color: #0a0a0a;
+    width: 100%;
+    font-size: 20px;
+    padding: 16px;
+  }
+  .btn-primary:hover { background: #ffa924; transform: translateY(-1px); }
+
+  .btn-share {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    flex: 1;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  .btn-share:hover { border-color: var(--amazon); color: var(--amazon); }
+  .btn-download {
+    background: var(--red);
+    color: white;
+    flex: 1;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  .btn-download:hover { background: #e74c3c; }
+
+  /* ── PREVIEW PANEL ── */
+  .preview-sticky {
+    position: sticky;
+    top: 24px;
+  }
+
+  /* ── THE GRAPHIC ── */
+  #graphic-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  #poster {
+    background: #0d0d0d;
+    color: #f5f0e8;
+    padding: 40px 36px 36px;
+    font-family: var(--serif);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    min-width: 320px;
+  }
+  #poster::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--amazon-color, #FF9900);
+  }
+  .p-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amazon-color, #FF9900);
+    margin: 0 0 16px;
+    font-weight: 300;
+    font-family: var(--mono);
+  }
+  .p-headline {
+    font-family: var(--display);
+    font-size: 60px;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: #f5f0e8;
+    margin: 0 0 4px;
+  }
+  .p-headline .hl-brand { color: var(--amazon-color, #FF9900); }
+  .p-divider {
+    width: 40px; height: 2px;
+    background: var(--amazon-color, #FF9900);
+    margin: 16px 0;
+  }
+  .p-stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 28px;
+  }
+  .p-stat-num {
+    font-family: var(--display);
+    font-size: 80px;
+    line-height: 1;
+    color: var(--accent-color, #c0392b);
+  }
+  .p-stat-label {
+    font-size: 12px;
+    color: #777;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .p-chart {
+    margin: 0 0 24px;
+  }
+  .p-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    height: 120px;
+    margin-bottom: 6px;
+  }
+  .p-bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+  .p-bar-val {
+    font-family: var(--display);
+    font-size: 14px;
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+  .p-bar {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .p-bar-year {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #555;
+    text-transform: uppercase;
+    margin-top: 6px;
+    text-align: center;
+    font-family: var(--mono);
+  }
+  .p-baseline { border-top: 1px solid #2a2a2a; width: 100%; }
+  .p-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #1a0d0d;
+    border: 1px solid var(--accent-color, #c0392b);
+    border-radius: 3px;
+    padding: 5px 12px;
+    margin-bottom: 24px;
+  }
+  .p-badge span {
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent-color, #c0392b);
+  }
+  .p-caption {
+    font-size: 12px;
+    line-height: 1.65;
+    color: #888;
+    border-left: 2px solid #2a2a2a;
+    padding-left: 12px;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .p-caption strong {
+    color: #f5f0e8;
+    font-style: normal;
+    font-weight: 400;
+  }
+  .p-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #1e1e1e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .p-footer-left {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #3a3a3a;
+    font-family: var(--mono);
+  }
+  .p-arrow-svg { opacity: 0.4; }
+
+  /* ── SHARE BUTTONS ── */
+  .share-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--surface2);
+    border: 1px solid var(--amazon);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.1em;
+  }
+  .site-footer a { color: #666; text-decoration: none; }
+  .site-footer a:hover { color: var(--amazon); }
+
+  .step-num {
+    display: inline-block;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--amazon);
+    color: #0a0a0a;
+    font-family: var(--display);
+    font-size: 14px;
+    text-align: center;
+    line-height: 22px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .generate-section {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>MY ORDERS</span> ARE DOWN</div>
+  <div class="tagline">Vote with your wallet</div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">A Boycott Tracker</div>
+  <h1>SHOW YOUR<br><em>NUMBERS</em><br><span class="down">↓</span></h1>
+  <p class="hero-sub">Enter your order counts, generate a shareable graphic, and let the world know you're voting with your wallet.</p>
+</div>
+
+<div class="main">
+  <div class="two-col">
+
+    <!-- LEFT: FORM -->
+    <div>
+      <div class="panel-label"><span class="step-num">1</span> Your numbers</div>
+
+      <div class="form-section">
+        <div class="form-section-title">Time periods</div>
+        <div class="input-row">
+          <div>
+            <label>Period 1 label (e.g. "2024")</label>
+            <input type="text" id="period1-label" value="2024" oninput="updateGraphic()">
+          </div>
+          <div>
+            <label>Period 2 label (e.g. "2025")</label>
+            <input type="text" id="period2-label" value="2025" oninput="updateGraphic()">
+          </div>
+        </div>
+        <div class="input-row">
+          <div>
+            <label>Orders — Period 1</label>
+            <input type="number" id="count1" value="48" min="0" oninput="updateGraphic()">
+          </div>
+          <div>
+            <label>Orders — Period 2</label>
+            <input type="number" id="count2" value="18" min="0" oninput="updateGraphic()">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Customize</div>
+        <div class="input-single">
+          <label>What you're boycotting (e.g. "Amazon", "Twitter")</label>
+          <input type="text" id="brand-name" value="Amazon" oninput="updateGraphic()">
+        </div>
+        <div class="input-single">
+          <label>Your reason (shown in caption)</label>
+          <textarea id="caption-text" oninput="updateGraphic()">In protest of Jeff Bezos's public embrace of Trump, his normalization of oligarchy, and Amazon's unchecked monopoly power over American commerce.</textarea>
+        </div>
+        <div class="input-single">
+          <label>Hashtag / footer text</label>
+          <input type="text" id="hashtag" value="#NotMyPrime · Vote with your wallet" oninput="updateGraphic()">
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Accent color</div>
+        <div class="color-row" id="color-swatches">
+          <div class="color-swatch active" style="background:#FF9900" data-color="#FF9900" onclick="setAccent(this)"></div>
+          <div class="color-swatch" style="background:#e74c3c" data-color="#e74c3c" onclick="setAccent(this)"></div>
+          <div class="color-swatch" style="background:#27ae60" data-color="#27ae60" onclick="setAccent(this)"></div>
+          <div class="color-swatch" style="background:#3498db" data-color="#3498db" onclick="setAccent(this)"></div>
+          <div class="color-swatch" style="background:#9b59b6" data-color="#9b59b6" onclick="setAccent(this)"></div>
+          <div class="color-swatch" style="background:#f39c12" data-color="#f39c12" onclick="setAccent(this)"></div>
+          <div class="color-swatch" style="background:#1abc9c" data-color="#1abc9c" onclick="setAccent(this)"></div>
+          <div class="color-swatch" style="background:#e91e63" data-color="#e91e63" onclick="setAccent(this)"></div>
+        </div>
+      </div>
+
+      <div class="generate-section">
+        <div class="panel-label"><span class="step-num">2</span> Share it</div>
+        <div class="share-row">
+          <button class="btn btn-download" onclick="downloadPNG()">⬇ Download PNG</button>
+          <button class="btn btn-share" onclick="copyShareText()">✂ Copy text</button>
+          <button class="btn btn-share" onclick="shareToX()">𝕏 Post</button>
+          <button class="btn btn-share" onclick="shareFacebook()">f Share</button>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-share" style="width:100%;justify-content:center;gap:6px;" onclick="nativeShare()">↑ Share (mobile)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PREVIEW -->
+    <div class="preview-sticky">
+      <div class="panel-label"><span class="step-num" style="background:var(--red)">↓</span> Live preview</div>
+
+      <div id="graphic-wrap">
+        <div id="poster">
+          <div class="p-eyebrow" id="p-eyebrow">Personal Orders · 2024 vs 2025</div>
+          <div class="p-headline">
+            MY<br>
+            <span class="hl-brand" id="p-brand">AMAZON</span><br>
+            ORDERS
+          </div>
+          <div class="p-divider" id="p-divider"></div>
+          <div class="p-stat-row">
+            <div class="p-stat-num" id="p-stat">↓60%+</div>
+            <div class="p-stat-label">year<br>over year</div>
+          </div>
+          <div class="p-chart">
+            <div class="p-bars" id="p-bars">
+              <div class="p-bar-group">
+                <div class="p-bar-val" id="p-val1" style="color:#FF9900">48</div>
+                <div class="p-bar" id="p-bar1" style="background:#FF9900; height:120px;"></div>
+                <div class="p-bar-year" id="p-year1">2024</div>
+              </div>
+              <div class="p-bar-group">
+                <div class="p-bar-val" id="p-val2" style="color:#c0392b">18</div>
+                <div class="p-bar" id="p-bar2" style="background:#c0392b; height:45px;"></div>
+                <div class="p-bar-year" id="p-year2">2025</div>
+              </div>
+            </div>
+            <div class="p-baseline"></div>
+            <div style="display:flex;gap:16px;">
+              <div style="flex:1;"></div>
+              <div style="flex:1;"></div>
+            </div>
+          </div>
+          <div class="p-badge" id="p-badge">
+            <span id="p-badge-text">Intentional. And counting.</span>
+          </div>
+          <div class="p-caption" id="p-caption">
+            In protest of Jeff Bezos's public embrace of <strong>Trump</strong>, his normalization of <strong>oligarchy</strong>, and Amazon's unchecked <strong>monopoly power</strong> over American commerce.
+          </div>
+          <div class="p-footer">
+            <div class="p-footer-left" id="p-hashtag">#NotMyPrime · Vote with your wallet</div>
+            <svg class="p-arrow-svg" width="40" height="24" viewBox="0 0 100 30" fill="none">
+              <path d="M5 15 Q50 30 95 10" stroke="#FF9900" stroke-width="4" stroke-linecap="round" fill="none" id="p-arrow-path"/>
+              <path d="M82 6 L95 10 L84 18" stroke="#FF9900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" id="p-arrow-head"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:11px;color:#444;font-family:var(--mono);letter-spacing:0.1em;text-align:center;margin-top:8px;">Preview updates live as you type</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="site-footer">
+  <p>Make your voice heard. Every order is a vote. &nbsp;·&nbsp; Share freely.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let accentColor = '#FF9900';
+let accentColorDark = '#c0392b';
+
+function pct(a, b) {
+  if (!a || a <= 0) return 0;
+  return Math.round(((a - b) / a) * 100);
+}
+
+function formatPct(a, b) {
+  const p = pct(a, b);
+  if (b >= a) return '+' + Math.abs(Math.round(((b - a) / a) * 100)) + '%';
+  return '↓' + p + '%' + (p >= 50 ? '+' : '');
+}
+
+function updateGraphic() {
+  const c1 = parseFloat(document.getElementById('count1').value) || 0;
+  const c2 = parseFloat(document.getElementById('count2').value) || 0;
+  const p1 = document.getElementById('period1-label').value || '2024';
+  const p2 = document.getElementById('period2-label').value || '2025';
+  const brand = (document.getElementById('brand-name').value || 'Amazon').toUpperCase();
+  const caption = document.getElementById('caption-text').value || '';
+  const hashtag = document.getElementById('hashtag').value || '';
+
+  // Eyebrow
+  document.getElementById('p-eyebrow').textContent = `Personal Orders · ${p1} vs ${p2}`;
+
+  // Brand
+  document.getElementById('p-brand').textContent = brand;
+
+  // Stat
+  document.getElementById('p-stat').textContent = formatPct(c1, c2);
+
+  // Bars
+  const MAX_H = 120;
+  const max = Math.max(c1, c2);
+  const h1 = max > 0 ? Math.round((c1 / max) * MAX_H) : 4;
+  const h2 = max > 0 ? Math.round((c2 / max) * MAX_H) : 4;
+
+  document.getElementById('p-bar1').style.height = Math.max(h1, 4) + 'px';
+  document.getElementById('p-bar2').style.height = Math.max(h2, 4) + 'px';
+  document.getElementById('p-val1').textContent = c1;
+  document.getElementById('p-val2').textContent = c2;
+  document.getElementById('p-year1').textContent = p1;
+  document.getElementById('p-year2').textContent = p2;
+
+  // Caption — bold key protest words
+  const el = document.getElementById('p-caption');
+  const boldWords = ['Trump', 'oligarchy', 'monopoly', 'Bezos', 'Musk', 'fascism', 'authoritarian', 'autocracy'];
+  let html = caption;
+  boldWords.forEach(w => {
+    html = html.replace(new RegExp(`\\b${w}\\b`, 'gi'), `<strong>${w}</strong>`);
+  });
+  el.innerHTML = html;
+
+  document.getElementById('p-hashtag').textContent = hashtag;
+}
+
+function setAccent(el) {
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  accentColor = el.dataset.color;
+
+  // Derive a darker shade for accents
+  const colors = {
+    '#FF9900': '#c0392b',
+    '#e74c3c': '#922b21',
+    '#27ae60': '#1a6b3a',
+    '#3498db': '#1a5a8a',
+    '#9b59b6': '#6c3483',
+    '#f39c12': '#c0392b',
+    '#1abc9c': '#0e8a6e',
+    '#e91e63': '#880e4f',
+  };
+  accentColorDark = colors[accentColor] || '#c0392b';
+
+  // Apply to poster elements
+  document.getElementById('p-eyebrow').style.color = accentColor;
+  document.getElementById('p-brand').style.color = accentColor;
+  document.getElementById('p-divider').style.background = accentColor;
+  document.getElementById('p-stat').style.color = accentColorDark;
+  document.getElementById('p-val1').style.color = accentColor;
+  document.getElementById('p-val2').style.color = accentColorDark;
+  document.getElementById('p-bar1').style.background = accentColor;
+  document.getElementById('p-bar2').style.background = accentColorDark;
+  document.getElementById('p-badge').style.borderColor = accentColorDark;
+  document.getElementById('p-badge-text').style.color = accentColorDark;
+  document.getElementById('p-arrow-path').setAttribute('stroke', accentColor);
+  document.getElementById('p-arrow-head').setAttribute('stroke', accentColor);
+
+  const poster = document.getElementById('poster');
+  poster.style.setProperty('--amazon-color', accentColor);
+  poster.style.setProperty('--accent-color', accentColorDark);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function getShareText() {
+  const c1 = parseFloat(document.getElementById('count1').value) || 0;
+  const c2 = parseFloat(document.getElementById('count2').value) || 0;
+  const p1 = document.getElementById('period1-label').value || '2024';
+  const p2 = document.getElementById('period2-label').value || '2025';
+  const brand = document.getElementById('brand-name').value || 'Amazon';
+  const hashtag = document.getElementById('hashtag').value.replace('·', '·').split('·')[0].trim();
+  const pctStr = formatPct(c1, c2);
+
+  return `My ${brand} orders are ${pctStr} from ${p1} to ${p2}. Intentional. ${hashtag}`;
+}
+
+async function downloadPNG() {
+  const poster = document.getElementById('poster');
+  try {
+    const canvas = await html2canvas(poster, {
+      backgroundColor: '#0d0d0d',
+      scale: 2,
+      useCORS: true,
+      logging: false,
+    });
+    const link = document.createElement('a');
+    link.download = 'my-orders-are-down.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('PNG downloaded!');
+  } catch(e) {
+    showToast('Download failed — try a screenshot');
+  }
+}
+
+function copyShareText() {
+  const text = getShareText();
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Copied to clipboard!');
+  }).catch(() => {
+    showToast('Copy failed — please copy manually');
+  });
+}
+
+function shareToX() {
+  const text = encodeURIComponent(getShareText());
+  window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+}
+
+function shareFacebook() {
+  window.open(`https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(getShareText())}`, '_blank');
+}
+
+async function nativeShare() {
+  if (!navigator.share) {
+    showToast('Native share not supported — use the other options');
+    return;
+  }
+  try {
+    const poster = document.getElementById('poster');
+    const canvas = await html2canvas(poster, {
+      backgroundColor: '#0d0d0d',
+      scale: 2,
+      useCORS: true,
+      logging: false,
+    });
+    canvas.toBlob(async (blob) => {
+      const file = new File([blob], 'my-orders-are-down.png', { type: 'image/png' });
+      await navigator.share({
+        title: 'My Orders Are Down',
+        text: getShareText(),
+        files: [file],
+      });
+    });
+  } catch(e) {
+    try {
+      await navigator.share({ title: 'My Orders Are Down', text: getShareText() });
+    } catch {}
+  }
+}
+
+// Init
+updateGraphic();
+</script>
+</body>
+</html>
